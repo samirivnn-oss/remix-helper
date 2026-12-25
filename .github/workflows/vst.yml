@@ -1,0 +1,17 @@
+name: build-vst3
+on:
+  push:
+    paths: ["vst/**", ".github/workflows/vst.yml"]
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S vst -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RemixHelper-VST3-Windows
+          path: build/RemixHelper_artefacts/Release/VST3/
+          if-no-files-found: error
